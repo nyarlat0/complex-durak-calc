@@ -71,7 +71,7 @@ function button(parent,label,fn,cls=''){let b=document.createElement('button');b
 function calc(list,order){
 let r=0,m=0,sign=1;
 for(let [n,s,d] of list){r+=d*n;m+=d*order.indexOf(s);sign*=d}
-return [(r%13+13)%13,order[(m%4+4)%4],sign]
+return [(sign*r%13+13)%13,order[(sign*m%4+4)%4],sign]
 }
 const sharp=[
 'M50 6 C39 23 12 36 12 56 C12 75 34 82 47 68 C46 79 41 86 31 91 L69 91 C59 86 54 79 53 68 C66 82 88 75 88 56 C88 36 61 23 50 6 Z',
