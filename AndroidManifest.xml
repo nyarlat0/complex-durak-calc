@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ru.nyarlat.cardcalc" android:versionCode="11" android:versionName="1.10">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ru.nyarlat.cardcalc" android:versionCode="12" android:versionName="1.11">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
 <application android:allowBackup="false" android:icon="@drawable/icon" android:label="Комплексный дурак" android:theme="@android:style/Theme.Holo.NoActionBar">
 <activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">

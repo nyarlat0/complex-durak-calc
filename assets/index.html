@@ -42,7 +42,7 @@ main{height:100vh;height:100dvh;padding:10px 14px;gap:8px}#out,#axis{position:re
 #face .art{width:100%;height:100%;fill:currentColor;stroke-linejoin:round;paint-order:stroke fill}
 #face.inverse .art{stroke:white;stroke-width:4.7}
 .inverse{--rim:#853be1;--halo:#a049ff}
-#line{padding:8px;gap:6px;scrollbar-width:none;flex-shrink:0}
+#line{min-height:56px;padding:8px;gap:6px;scrollbar-width:none;flex-shrink:0}
 #line::-webkit-scrollbar{display:none}
 #line button{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:4px 8px}
 #line button.inverse,#suits button.inverse{background:#070709;color:#070709;box-shadow:inset 0 0 0 2px var(--rim),0 0 3px var(--halo),0 0 7px #a049ffb0}
@@ -53,7 +53,7 @@ button.inverse path{stroke:white;stroke-width:9;stroke-linejoin:round;paint-orde
 #suits button.inverse path{stroke-width:8}
 #line .mini{height:24px;width:auto;fill:currentColor;display:block}
 #line button.inverse{gap:2px;padding:4px 6px}
-@media(max-height:700px){#line button{min-height:36px}#line{padding:7px}}
+@media(max-height:700px){#line button{min-height:36px}#line{min-height:50px;padding:7px}}
 </style>
 <main><header>Комплексный дурак<button id=edit>Масти</button></header>
 <div id=out><div class=plane id=bg></div><div id=face></div></div><div id=line></div>
@@ -90,7 +90,7 @@ function render(){
 draw('bg',order);let [r,s,d]=calc(cards,order),f=$('face');
 f.className=cards.length?(s%2?'red':''):'empty';if(cards.length&&d<0)f.classList.add('inverse');f.innerHTML=!cards.length?'?':artwork(r,s);
 f.setAttribute('aria-label',cards.length?(d<0?'Инвертированная ':'Обычная ')+R[r]+S[s]:'Нет карт');
-let l=$('line');l.textContent=cards.length?'':'Удерживай масть для инверсии';
+let l=$('line');l.textContent='';
 cards.forEach(([n,t,e],i)=>{if(i)l.append('×');button('line',e<0?mini(n,t):R[n]+symbol(t),()=>{cards.splice(i,1);render()},(t%2?'red ':'')+(e<0?'inverse':'')).setAttribute('aria-label','Убрать '+(e<0?'инвертированную ':'')+R[n]+S[t])});l.scrollLeft=l.scrollWidth;
 S.forEach((v,i)=>{
 let b=$('suits').children[i];
