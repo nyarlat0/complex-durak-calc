@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Verify the signed package and publish v1.11
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' repos/nyarlat0/complex-durak-calc/git/blobs/68ac807ddd1f05c86047255263bf035ec2a60c3e > CardCalc-1.11.apk
+          gh api -H 'Accept: application/vnd.github.raw+json' repos/nyarlat0/complex-durak-calc/git/blobs/3d093ebcaeb55eb2e8a9ee3d66603f1ccababbe6 > CardCalc-1.11.apk
           echo 'b387df7e636b5cafee39f8ef132b7447b105a42365e06c25f249eb87a37f9eb7  CardCalc-1.11.apk' | sha256sum -c -
           gh release create v1.11 CardCalc-1.11.apk --target 76b83bf71e4aeadbe0733e9b84e0a44c393b1522 --title 'Комплексный дурак 1.11' --notes 'Пустая строка истории больше не показывает подсказку. Механика версии 1.10 сохранена.'
           gh release download v1.11 -p CardCalc-1.11.apk -D verify
